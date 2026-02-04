@@ -1,0 +1,24 @@
+package com.sist.web.entity;
+import jakarta.persistence.*;
+import lombok.Data;
+import java.util.*;
+
+@Entity
+@Table(name="emp")
+@Data
+public class Emp {
+	@Id
+	private int empno;
+
+	private String ename;
+	private String job;
+	private Date hiredate;
+	private int sal;
+	private int deptno;
+	private Integer comm;
+	private Integer mgr;
+	
+	@ManyToOne(fetch = FetchType.LAZY) // 지연
+	@JoinColumn(name="deptno",referencedColumnName = "deptno",insertable = false,updatable = false)
+	private Dept dept;
+}
